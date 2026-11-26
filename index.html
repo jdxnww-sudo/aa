@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ali bitkilərin sistematikası · Mamırkimilər</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06120c;--g:#7ddc8a;--a:#f0b64a;--t:#e8f2ea;--m:#9db5a3}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{background:var(--bg);color:var(--t);font:400 17px/1.6 Manrope,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(40vw 40vw at 15% 10%,#1f6b3a55,transparent),radial-gradient(35vw 35vw at 90% 40%,#f0b64a22,transparent),radial-gradient(50vw 50vw at 30% 100%,#2aa88a33,transparent)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1}
+section{min-height:100vh;padding:12vh 7vw;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:28px;position:relative}
+.k{color:var(--a);letter-spacing:.25em;text-transform:uppercase;font-size:13px;font-weight:800}
+h2{font-size:clamp(34px,5vw,68px);max-width:16em}h2 em{color:var(--g);font-style:italic}
+p.l{color:var(--m);max-width:44em;font-size:19px}
+.gl{background:#ffffff0d;border:1px solid #ffffff22;border-radius:24px;padding:26px;backdrop-filter:blur(14px);transition:.4s}
+.gl:hover{transform:translateY(-6px);border-color:var(--g);box-shadow:0 20px 50px #0008}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.split{display:grid;gap:30px;grid-template-columns:1fr 1fr;align-items:center}
+@media(max-width:850px){.split{grid-template-columns:1fr}}
+canvas{width:100%;height:480px;display:block;border-radius:30px;cursor:grab;background:radial-gradient(circle at 50% 55%,#2e8a5a44,#0a1a1100 70%);border:1px solid #ffffff18;touch-action:pan-y}
+.big{font:700 clamp(46px,7vw,100px)/1 Fraunces,serif;background:linear-gradient(90deg,var(--g),var(--a));-webkit-background-clip:text;color:transparent}
+.ph{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:4/3;transition:.5s}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}.ph:hover img{transform:scale(1.12) rotate(1deg)}
+.ph b{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;background:linear-gradient(transparent,#000c);font-weight:600;font-size:14px}
+.mos{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px}.mos .ph{aspect-ratio:auto}.mos .w{grid-column:span 2}.mos .t{grid-row:span 2}
+@media(max-width:850px){.mos{grid-template-columns:1fr 1fr}}
+.rv{opacity:0;transform:translateY(50px);transition:1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+button{font:600 15px Manrope;color:var(--t);background:#ffffff10;border:1px solid #ffffff30;border-radius:99px;padding:10px 18px;cursor:pointer;transition:.3s}
+button:hover,button.on{background:var(--g);color:#06120c;border-color:var(--g)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.bar{height:34px;border-radius:99px;background:linear-gradient(90deg,var(--g),var(--a));width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;padding-left:14px;color:#06120c;font-weight:800}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(max-width:850px){.tl{grid-template-columns:1fr}}
+.tl .gl h3{color:var(--a);font-size:30px}.tl small{color:var(--g);font-weight:800;letter-spacing:.15em}
+#pg{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--g),var(--a));z-index:9;width:0}
+#dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:9}
+#dots a{width:10px;height:10px;border-radius:50%;background:#ffffff40;transition:.3s}#dots a.on{background:var(--a);transform:scale(1.7)}
+.hero{text-align:center;align-items:center;padding-top:0}.hero canvas{position:absolute;inset:0;height:100%;border:0;border-radius:0;background:none;z-index:-1}
+.hero h1{font-size:clamp(46px,9vw,130px);text-shadow:0 10px 60px #000}.hero h1 span{color:var(--g);font-style:italic}
+.sc{margin-top:30px;animation:b 2s infinite;color:var(--a)}@keyframes b{50%{transform:translateY(12px)}}
+input[type=range]{width:100%;accent-color:var(--g)}
+.st li{list-style:none;padding:10px 0;border-bottom:1px solid #ffffff14}
+.lat{font:italic 700 clamp(30px,5vw,64px) Fraunces,serif}.lat i{color:var(--g)}.lat u{color:var(--a);text-decoration:none}
+</style></head><body>
+<div id="pg"></div><nav id="dots"></nav>
+
+<section class="hero" data-t="Giriş" style="min-height:100vh">
+<canvas id="c-hero"></canvas>
+<div class="k">Mühazirə 1 · Botanika</div>
+<h1>Ali bitkilərin<br><span>sistematikası</span></h1>
+<p class="l" style="margin:auto">Fənnin predmeti, sistematikanın tarixi, nomenklatura və mamırkimilər şöbəsi</p>
+<div class="sc">↓ aşağı sürüşdürün · modelləri siçanla fırladın</div></section>
+
+<section data-t="Nədir"><div class="k rv">01 · Fənnin predmeti</div>
+<h2 class="rv">Bitkilər aləmində <em>nizam</em> yaradan elm</h2>
+<p class="l rv">Bitkilərin müxtəlifliyini öyrənir, oxşar və fərqli əlamətləri müəyyən edir, taksonomik qruplara ayırır və qohumluq əlaqələrini araşdırır.</p>
+<div class="grid">
+<div class="gl rv"><div class="big" data-n="500000">0</div>bitki növü yer üzündə</div>
+<div class="gl rv"><div class="big" data-n="300000">0</div>ali spor və çiçəkli bitkilər</div>
+<div class="gl rv"><div class="big" data-n="2000">0</div>yeni növ hər il təsvir olunur</div></div></section>
+
+<section data-t="Tarix"><div class="k rv">02 · Tarix</div>
+<h2 class="rv">Tarixin <em>üç mərhələsi</em></h2>
+<div class="tl">
+<div class="gl rv"><small>I MƏRHƏLƏ</small><h3>İbtidai bilik</h3><p>Ebers papirusu (e.ə. 1500), Aristotel, <b>Teofrast</b> — “botanikanın atası” (ağac, kol, yarımkol, ot), Plini, Dioskorid, Əl-Biruni, İbn Sina.</p></div>
+<div class="gl rv"><small>II MƏRHƏLƏ</small><h3>Süni sistemlər</h3><p>Böyük coğrafi kəşflər: Kolumb 1492, Maqellan. Bir əlamətə görə bölgü: Sezalpino, Rey, <b>Linney</b>.</p></div>
+<div class="gl rv"><small>III MƏRHƏLƏ</small><h3>Təbii və filogenetik</h3><p>Adanson, Jüsye, Dekandol, Braun, <b>Engler</b>, Vetşteyn, Hutçinson — təkamülü əks etdirən sistemlər.</p></div></div>
+<p class="l rv">Sadə təsvirlər → süni sistemlər → təbii sistemlər → filogenetik sistemlər.</p></section>
+
+<section data-t="Linney"><div class="k rv">03 · Karl Linney · 1707–1778</div>
+<h2 class="rv">Erkəkciyin sayı — <em>sinfi</em> müəyyən edir</h2>
+<div class="split"><canvas id="c-fl"></canvas><div class="rv">
+<p class="l">“Systema Naturae”, 1735. Linney sistemi erkəkciklərin sayına əsaslanırdı — qohum bitkilər müxtəlif siniflərə düşürdü, buna görə sistem <b>süni</b> idi. Özü isə binar nomenklaturanı elmə gətirdi.</p><br>
+<div class="gl"><h3 id="fl-t">Taxıllar · 3-cü sinif</h3><br>Erkəkciklər: <b id="fl-n">3</b><input id="fl-r" type="range" min="1" max="20" value="3"><br>
+<div class="row"><button onclick="setSt(3)">Taxıllar · 3</button><button onclick="setSt(6)">Çəltik · 6</button><button onclick="setSt(13)">Bambuk · çox</button></div></div></div></div></section>
+
+<section data-t="Kateqoriyalar"><div class="k rv">04 · Taksonomik kateqoriyalar</div>
+<h2 class="rv">Piramidanın <em>pillələri</em></h2>
+<div class="split"><canvas id="c-tax"></canvas><div class="rv"><ul class="st" id="tax-l"></ul>
+<p style="color:var(--m);margin-top:14px">Növ və cinsin şəkilçisi yoxdur; yuxarı vahidləri şəkilçi ilə tanımaq olar.</p></div></div>
+<div class="gl rv" style="text-align:center"><div class="k">Binar nomenklatura</div><div class="lat"><i>Morus</i> <u>alba</u> L.</div>
+<p style="color:var(--m)">cinsin adı (böyük hərf) · növ epiteti (kiçik hərf) · müəllif (L. = Linney) — ağ tut</p>
+<div class="lat" style="font-size:26px;margin-top:8px"><i>Morus nigra</i> L. · <i>Rosa canina</i> L. · <i>Astragalus nachitschevanicus</i> Rzazade</div></div></section>
+
+<section data-t="Şöbələr"><div class="k rv">05 · Ali bitkilər</div>
+<h2 class="rv">Quruya çıxış və <em>8 şöbə</em></h2>
+<p class="l rv">Silurda tallom ilə quruya çıxış → Paleozoy: mamır, qıjı, buğumlu, plaun → Mezozoy: çılpaqtoxumlular → Kaynozoy: örtülütoxumlular.</p>
+<div class="gl rv" id="bars" style="display:grid;gap:14px">
+<div><span>Örtülütoxumlular · 250 000</span><div class="bar" data-v="250000"></div></div>
+<div><span>Mamırkimilər · 35 000</span><div class="bar" data-v="35000"></div></div>
+<div><span>Qıjıkimilər · 10 000</span><div class="bar" data-v="10000"></div></div>
+<div><span>Çılpaqtoxumlular · 640</span><div class="bar" data-v="640"></div></div></div></section>
+
+<section data-t="Mamırlar"><div class="k rv">06 · Bryophyta</div>
+<h2 class="rv">Ali bitkilərin <em>ən sadə</em> nümayəndələri</h2>
+<div class="mos rv">
+<div class="ph w t"><img src="img/p39.jpg" alt=""><b>Sporofitləri olan mamır</b></div>
+<div class="ph"><img src="img/p40.jpg" alt=""><b>Ulduzşəkilli yarpaqlar</b></div>
+<div class="ph"><img src="img/p59.jpg" alt=""><b>Spor qutucuqları</b></div>
+<div class="ph"><img src="img/p62.jpg" alt=""><b>Sporoqonilər</b></div>
+<div class="ph"><img src="img/p57.jpg" alt=""><b>Mamır yastığı</b></div></div>
+<div class="grid">
+<div class="gl rv"><h3>Kök yoxdur</h3>Rizoidlər substrata yapışdırır</div>
+<div class="gl rv"><h3>Keçirici sistem zəif</h3>Həqiqi ksilema və floema yoxdur</div>
+<div class="gl rv"><h3>Sporla çoxalır</h3>Toxum əmələ gətirmir</div>
+<div class="gl rv"><h3>Gametofit üstündür</h3>Gördüyümüz mamır — gametofitdir</div>
+<div class="gl rv"><h3>Mayalanma suda</h3>Rütubətli yerlər, bataqlıqlar, kölgəli meşələr</div></div></section>
+
+<section data-t="Həyat tsikli"><div class="k rv">07 · Ən vacib hissə</div>
+<h2 class="rv">Mamırın <em>həyat tsikli</em></h2>
+<div class="split"><canvas id="c-cyc"></canvas><div class="rv">
+<div class="gl"><h3 id="cy-h" style="color:var(--a)"></h3><p id="cy-p" style="min-height:60px"></p></div><br>
+<div class="row" id="cy-b"></div>
+<p style="color:var(--m);margin-top:14px"><span style="color:var(--g)">●</span> haploid (n) &nbsp; <span style="color:var(--a)">●</span> diploid (2n)</p></div></div></section>
+
+<section data-t="Ciyərotu"><div class="k rv">08 · Hepaticopsida</div>
+<h2 class="rv"><em>Marşansiya</em> — polimorf ciyərotu</h2>
+<div class="split"><canvas id="c-mar"></canvas><div class="rv">
+<div class="grid" style="grid-template-columns:1fr 1fr"><div class="ph"><img src="img/p52.jpg" alt=""><b>Tallom</b></div><div class="ph"><img src="img/p53.jpg" alt=""><b>Gemma kasacığı</b></div></div><br>
+<ul class="st"><li>Tallom 15–20 sm, hacavari budaqlanır</li><li>Arxeqonioforun 8 şüalı ulduzabənzər lövhəciyi</li><li>Gemma kasacıqları — vegetativ çoxalma</li><li>İkievlidir, mayalanma su damcıları ilə</li></ul></div></div></section>
+
+<section data-t="Siniflər"><div class="k rv">09 · Üç sinif</div>
+<h2 class="rv">Mamırkimilər <em>təsnifatı</em></h2>
+<div class="row rv" id="tabs"></div>
+<div class="split gl" id="tabc" style="min-height:360px"></div></section>
+
+<section data-t="Peristom"><div class="k rv">10 · Quş mamırı · Polytrichum commune</div>
+<h2 class="rv">Peristom — <em>hava ilə idarə olunan</em> mexanizm</h2>
+<div class="split"><canvas id="c-per"></canvas><div class="rv">
+<div class="row"><button class="on" id="bh" onclick="HUM=1;this.classList.add('on');b2.classList.remove('on');pt.textContent=T[1]">💧 Rütubətli hava</button><button id="b2" onclick="HUM=0;this.classList.add('on');bh.classList.remove('on');pt.textContent=T[0]">☀️ Quru hava</button></div><br>
+<div class="gl"><p id="pt"></p></div></div></div></section>
+
+<section data-t="Sfaqnum"><div class="k rv">11 · Sphagnum</div>
+<h2 class="rv">Su tutan <em>torf mamırı</em></h2>
+<div class="split"><div class="grid" style="grid-template-columns:1fr 1fr"><div class="ph"><img src="img/p58.jpg" alt=""><b>Sfaqnum</b></div><div class="ph"><img src="img/p60.jpg" alt=""><b>Hialin hüceyrələr</b></div><div class="ph"><img src="img/p61.jpg" alt=""><b>Quş mamırı və sfaqnum</b></div><div class="ph"><img src="img/p42.jpg" alt=""><b>Arxeqonioforlu ciyərotu</b></div></div>
+<div class="rv"><p class="l">Özündən dəfələrlə ağır su tutur. İri ölü <b>hialin hüceyrələr</b> suyu saxlayır, dar yaşıl hüceyrələr fotosintez edir. Turş mühit antiseptikdir; anaerob şəraitdə yığılan hissələrdən <b>torf</b> əmələ gəlir.</p></div></div></section>
+
+<section data-t="Əhəmiyyəti"><div class="k rv">12 · Əhəmiyyəti</div>
+<h2 class="rv">Təbiətdə və meşəçilikdə <em>rolu</em></h2>
+<div class="grid">
+<div class="gl rv"><h3>💧 Su rejimi</h3>Meşə torpağında rütubəti saxlayır</div>
+<div class="gl rv"><h3>🔥 Torf</h3>Yanacaq və kənd təsərrüfatı</div>
+<div class="gl rv"><h3>🩹 Antiseptik</h3>Sfaqnumun turş mühiti</div>
+<div class="gl rv"><h3>🪨 Pioner rol</h3>Grimmia, Tortula, Andreaea — daşda torpaq yaradır</div>
+<div class="gl rv"><h3>🌫 Bataqlaşma</h3>Meşə bərpasında nəzərə alınmalıdır</div>
+<div class="gl rv"><h3>📈 İndikator</h3>Rütubət, turşuluq, işıqlanma</div>
+<div class="gl rv"><h3>🧬 Təkamül</h3>Quruya çıxan ilk bitkilərə yaxın qrup</div></div></section>
+
+<section data-t="Yekun" style="text-align:center;align-items:center"><div class="k">Yekun</div>
+<h2>Əsas <em>nəticələr</em></h2>
+<ul class="st" style="max-width:760px;text-align:left"><li>Sistematika müxtəlifliyi, qohumluğu və təkamülü öyrənir.</li><li>Süni sistemlərdən təbii və filogenetik sistemlərə doğru inkişaf etmişdir.</li><li>Taksonomik vahidlər və Linneyin binar nomenklaturası bitkini dəqiq adlandırır.</li><li>Mamırlarda gametofit üstündür, mayalanma yalnız suda gedir.</li><li>Üç sinif: ciyərotu, antoseros, yarpaqlı mamırlar.</li></ul>
+<div class="big">Diqqətinizə görə təşəkkür edirəm!</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o}),R=Math.random;
+let TAX=0,CYC=0,HUM=1,STM=3,MX=0;
+const T=["Quru havada dişciklər genişlənir, qutucuğun ağzı açılır və sporlar yayılır.","Rütubətli havada dişciklər şişib deşikləri tutur — sporlar qutucuqda qalır."];
+$('#pt').textContent=T[1];
+onpointermove=e=>MX=e.clientX/innerWidth-.5;
+function S(id,build){const c=document.getElementById(id),r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.set(0,1.2,6.5);
+sc.add(new THREE.HemisphereLight(0xd8ffe0,0x203020,1.2));const d=new THREE.DirectionalLight(0xffe2a0,1.3);d.position.set(3,5,4);sc.add(d);
+const g=new THREE.Group();sc.add(g);let vy=0,dr=0,vis=0,t=0;const up=build(g,cam,sc)||(()=>{});
+c.onpointerdown=e=>{dr=1;c.setPointerCapture(e.pointerId)};c.onpointerup=()=>dr=0;
+c.onpointermove=e=>{if(dr){vy+=e.movementX*.0009;g.rotation.x=Math.max(-.7,Math.min(.7,g.rotation.x+e.movementY*.005))}};
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
+(function L(){requestAnimationFrame(L);if(!vis)return;const w=c.clientWidth,h=c.clientHeight;if(c.width!==(w*r.getPixelRatio()|0)){r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+t+=.016;vy*=.95;g.rotation.y+=.004+vy;up(t,g,cam);r.render(sc,cam)})()}
+function moss(g,n,Rd,big){const gm=M(0x3d9a3f),sm=M(0xb5651d),cm=M(0xe3a72f,{emissive:0x664400,emissiveIntensity:.35}),hm=M(0xd9b36a),
+cone=new THREE.ConeGeometry(.05,.5,5),cy=new THREE.CylinderGeometry(.012,.02,1,6),cap=new THREE.SphereGeometry(.075,14,10),hat=new THREE.ConeGeometry(.05,.14,8),sp=[];
+for(let i=0;i<Rd*45;i++){const a=R()*6.28,r=Math.sqrt(R())*Rd,m=new THREE.Mesh(cone,gm);m.position.set(Math.cos(a)*r,-.55,Math.sin(a)*r);m.rotation.set((R()-.5)*.9,0,(R()-.5)*.9);m.scale.setScalar(.7+R()*.9);g.add(m)}
+for(let i=0;i<n;i++){const a=R()*6.28,r=Math.sqrt(R())*Rd*.9,h=1+R()*(big||1),s=new THREE.Group();s.position.set(Math.cos(a)*r,-.55,Math.sin(a)*r);
+const st=new THREE.Mesh(cy,sm);st.scale.y=h;st.position.y=h/2;const c=new THREE.Mesh(cap,cm);c.scale.set(1,1.9,1);c.position.y=h+.08;c.rotation.z=.3;const k=new THREE.Mesh(hat,hm);k.position.y=h+.25;k.rotation.z=.3;s.add(st,c,k);s.userData.p=R()*6;g.add(s);sp.push(s)}
+return t=>sp.forEach(s=>s.rotation.z=Math.sin(t+s.userData.p)*.05)}
+/* hero */
+S('c-hero',(g,cam,sc)=>{const u=moss(g,22,2.6,1.3);g.position.y=-.9;g.scale.setScalar(1.2);cam.position.set(0,1.5,6);const P=new Float32Array(450);for(let i=0;i<450;i++)P[i]=(R()-.5)*(i%3==1?5:11);
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(P,3));const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffd27a,size:.06,transparent:true,opacity:.8}));sc.add(pts);
+return(t,g,cam)=>{u(t);pts.rotation.y=t*.03;pts.position.y=Math.sin(t)*.1;cam.position.x+=(MX*3-cam.position.x)*.03;cam.lookAt(0,.3,0)}});
+/* flower */
+S('c-fl',(g,cam)=>{cam.position.set(0,3.2,4.6);cam.lookAt(0,.4,0);const pt=new THREE.SphereGeometry(1,20,12),fm=M(0xe9d98a),am=M(0xf0b64a,{emissive:0x7a5200,emissiveIntensity:.4}),st=new THREE.Group();g.add(st);
+for(let i=0;i<5;i++){const m=new THREE.Mesh(pt,M(0xf3a6c8));m.scale.set(.7,.06,.45);const p=new THREE.Group();p.rotation.y=i/5*6.28;m.position.x=1.2;m.rotation.z=.25;p.add(m);g.add(p)}
+const pi=new THREE.Mesh(new THREE.CylinderGeometry(.04,.06,.8,8),M(0x55b04a));pi.position.y=.4;const pg=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),M(0x55b04a));pg.position.y=.85;g.add(pi,pg);
+let b=0;return t=>{if(b!=STM){b=STM;while(st.children.length)st.remove(st.children[0]);for(let i=0;i<b;i++){const ring=b>10&&i%2,n=ring?b>>1:b-(b>>1),a=(b>10?(i>>1)/Math.max(n,1):i/b)*6.28,p=new THREE.Group();p.rotation.y=a+(ring?.2:0);const q=new THREE.Group();q.rotation.z=-(ring?.55:.28);
+const f=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1.2,6),fm);f.position.y=.6;const an=new THREE.Mesh(new THREE.SphereGeometry(.08,12,8),am);an.scale.y=1.6;an.position.y=1.22;q.add(f,an);p.add(q);st.add(p)}}}});
+function setSt(n){STM=n;$('#fl-r').value=n;lab()}
+function lab(){$('#fl-n').textContent=STM;$('#fl-t').textContent=STM==3?'Taxıllar · 3-cü sinif':STM==6?'Çəltik · 6-cı sinif':STM==13?'Bambuk · 13-cü sinif (erkəkciyi çoxdur)':STM<=10?'Sinif №'+STM:'Çoxerkəkcikli siniflər'}
+$('#fl-r').oninput=e=>{STM=+e.target.value;lab()};
+/* taxonomy tower */
+const TX=[["Növ","Species",""],["Cins","Genus",""],["Fəsilə","Familia","-aceae"],["Sıra","Ordo","-ales"],["Sinif","Classis","-opsida"],["Şöbə","Divisio","-phyta"],["Aləm","Regnum",""]];
+TX.forEach((x,i)=>{const l=document.createElement('li');l.innerHTML=`<button>${x[0]} · <i>${x[1]}</i> ${x[2]}</button>`;l.firstChild.onclick=()=>{TAX=i;[...$('#tax-l').children].forEach((e,j)=>e.firstChild.classList.toggle('on',j==i))};$('#tax-l').append(l)});$('#tax-l').firstChild.firstChild.classList.add('on');
+S('c-tax',(g,cam)=>{cam.position.set(0,1.5,8);const D=TX.map((x,i)=>{const r=.55+i*.28,m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.36,48),M(new THREE.Color().setHSL(.38-i*.05,.6,.42),{emissive:0xf0b64a,emissiveIntensity:0}));m.position.y=2.1-i*.62;g.add(m);return m});g.position.y=-.6;
+return t=>D.forEach((m,i)=>{const on=i==TAX;m.material.emissiveIntensity+=((on?.6:0)-m.material.emissiveIntensity)*.1;const s=on?1.12:1;m.scale.x+=(s-m.scale.x)*.1;m.scale.z=m.scale.x;m.rotation.y=t*(on?1:.2)})});
+/* life cycle */
+const CY=[["1 · Spor cücərir","Haploid spor rütubətdə cücərir."],["2 · Protonema","Sap və ya lövhəcik əmələ gəlir."],["3 · Gametofit","Tumurcuqlardan mamır bitkisi inkişaf edir."],["4 · Anteridi və arxeqoni","Erkək və dişi cinsi orqanlar formalaşır."],["5 · Mayalanma (2n)","Mayalanma yalnız suda gedir: zigot əmələ gəlir."],["6 · Sporofit","Zigotdan sporofit inkişaf edir."],["7 · Meyoz","Sporoqonidə meyoz: haploid sporlar."],["8 · Spor yayılır","Sporlar yayılır, tsikl təkrarlanır."]];
+const sel=i=>{CYC=i;$('#cy-h').textContent=CY[i][0];$('#cy-p').textContent=CY[i][1];[...$('#cy-b').children].forEach((b,j)=>b.classList.toggle('on',j==i))};
+CY.forEach((x,i)=>{const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>sel(i);$('#cy-b').append(b)});sel(0);
+S('c-cyc',(g,cam)=>{cam.position.set(0,0,7.5);g.rotation.x=.9;const ring=new THREE.Mesh(new THREE.TorusGeometry(2.3,.03,8,100),M(0xffffff,{transparent:true,opacity:.4}));g.add(ring);
+const N=CY.map((x,i)=>{const a=i/8*6.28,m=new THREE.Mesh(new THREE.SphereGeometry(.28,24,16),M(i>=4&&i<=6?0xf0b64a:0x5fd37a,{emissive:i>=4&&i<=6?0x805000:0x1a6a30,emissiveIntensity:.4}));m.position.set(Math.cos(a)*2.3,Math.sin(a)*2.3,0);g.add(m);return m});
+const c=new THREE.Group();moss(c,5,.6,.5);c.rotation.x=-.9;c.position.y=-.2;c.scale.setScalar(1.3);const w=new THREE.Group();w.add(c);w.rotation.x=1.57;g.add(w);
+const orb=new THREE.Mesh(new THREE.SphereGeometry(.11),new THREE.MeshBasicMaterial({color:0xffffff}));g.add(orb);
+return t=>{N.forEach((m,i)=>{const s=i==CYC?1.7:1;m.scale.setScalar(m.scale.x+(s-m.scale.x)*.12)});const a=t*.7;orb.position.set(Math.cos(a)*2.3,Math.sin(a)*2.3,0)}});
+/* marchantia */
+S('c-mar',(g,cam)=>{cam.position.set(0,3,6.5);cam.lookAt(0,.5,0);const sp=new THREE.SphereGeometry(1,16,10),tm=M(0x4fa24a);
+(function br(x,z,a,d){if(d>3)return;for(let i=0;i<5;i++){const m=new THREE.Mesh(sp,tm);m.scale.set(.34,.06,.27);x+=Math.cos(a)*.3;z+=Math.sin(a)*.3;m.position.set(x,0,z);m.rotation.y=-a;g.add(m)}br(x,z,a+.5,d+1);br(x,z,a-.5,d+1)})(0,0,0,0);
+g.children.forEach(m=>m.position.x-=1.2);
+const s=new THREE.Mesh(new THREE.CylinderGeometry(.04,.05,1.8,8),M(0x9acb6a));s.position.set(-.2,.9,.4);g.add(s);
+for(let i=0;i<8;i++){const p=new THREE.Group();p.position.set(-.2,1.8,.4);p.rotation.y=i/8*6.28;const c=new THREE.Mesh(new THREE.CylinderGeometry(.015,.03,.6,6),M(0xb6e07a));c.rotation.z=1.57;c.position.x=.3;p.add(c);g.add(p)}
+const h=new THREE.Mesh(sp,M(0xe3d86a));h.scale.setScalar(.1);h.position.set(-.2,1.8,.4);g.add(h);
+const cup=new THREE.Mesh(new THREE.TorusGeometry(.2,.05,8,20),M(0x6fc060));cup.rotation.x=1.57;cup.position.set(.7,.06,-.3);g.add(cup);for(let i=0;i<8;i++){const m=new THREE.Mesh(sp,M(0x2c7a30));m.scale.setScalar(.04);m.position.set(.7+(R()-.5)*.25,.1,-.3+(R()-.5)*.25);g.add(m)}
+g.position.x=.6;return t=>g.position.y=Math.sin(t)*.08});
+/* peristom */
+S('c-per',(g,cam)=>{cam.position.set(0,1.8,6);cam.lookAt(0,.3,0);const u=new THREE.Mesh(new THREE.CylinderGeometry(.7,.5,1.3,32,1,true),M(0xc98a2b,{side:2}));g.add(u);
+const st=new THREE.Mesh(new THREE.CylinderGeometry(.03,.04,3,8),M(0xb5651d));st.position.y=-2.1;g.add(st);
+const TT=[];for(let i=0;i<16;i++){const a=i/16*6.28,p=new THREE.Group();p.position.set(Math.cos(a)*.68,.65,-Math.sin(a)*.68);p.rotation.y=a;const q=new THREE.Group(),m=new THREE.Mesh(new THREE.ConeGeometry(.12,.7,6),M(0xf0e0b0));m.position.y=.35;q.add(m);p.add(q);g.add(p);TT.push(q)}
+const sp=[];for(let i=0;i<70;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.03),M(0xf0b64a,{emissive:0xf0b64a,emissiveIntensity:.8}));m.userData.p=R()*3;g.add(m);sp.push(m)}
+let cur=-.9;return t=>{const tg=HUM?-.95:1.0;cur+=(tg-cur)*.05;TT.forEach(q=>q.rotation.z=-cur);sp.forEach((m,i)=>{const k=(t*.4+m.userData.p)%3,o=HUM?0:1;m.visible=!HUM;m.position.set(Math.sin(i)*.3*(1+k),.5+k*.9,Math.cos(i*2)*.3*(1+k))})}});
+/* classes tabs */
+const CL=[["Ciyərotu","Hepaticopsida","Tallom dorzoventraldır, rizoidlər birhüceyrəlidir, elaterlər sporları səpələyir. Tropik və subtropik rütubətli meşələrdə yayılıb.","p52"],["Antoseros","Anthocerotopsida","~250 növ, cins Anthoceros. Bir evlidir; qutucuğun dibində meristem var — sporofit uzun müddət böyüyür, qutucuq 2 tayla açılır.","p57"],["Yarpaqlı mamırlar","Musci / Bryopsida","~14 500 növ — ən böyük sinif. 3 yarımsinif: Sfaqnum, Andrey mamırı, Yaşıl mamırlar. Rizoidlər çoxhüceyrəli, elaterlər yoxdur.","p58"]];
+const tb=i=>{[...$('#tabs').children].forEach((b,j)=>b.classList.toggle('on',j==i));$('#tabc').innerHTML=`<div class="ph"><img src="img/${CL[i][3]}.jpg" alt=""></div><div><h3 style="font-size:38px;color:var(--a)">${CL[i][0]}</h3><i style="color:var(--g)">${CL[i][1]}</i><p style="margin-top:14px">${CL[i][2]}</p></div>`};
+CL.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x[0];b.onclick=()=>tb(i);$('#tabs').append(b)});tb(0);
+/* page fx */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');const n=e.target.querySelector('[data-n]')||e.target;if(n.dataset.n&&!n.d){n.d=1;let v=0,N=+n.dataset.n;const f=()=>{v+=N/60;n.textContent=Math.min(v,N)|0;n.textContent=(+n.textContent).toLocaleString('ru');if(v<N)requestAnimationFrame(f)};f()}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.querySelectorAll('.bar').forEach(b=>b.style.width=Math.max(Math.sqrt(b.dataset.v/250000)*100,6)+'%')),{threshold:.3}).observe($('#bars'));
+const secs=[...document.querySelectorAll('section')];secs.forEach((s,i)=>{s.id='s'+i;const a=document.createElement('a');a.href='#s'+i;a.title=s.dataset.t;$('#dots').append(a)});
+onscroll=()=>{$('#pg').style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%';const i=secs.findIndex(s=>s.getBoundingClientRect().bottom>innerHeight/2);[...$('#dots').children].forEach((a,j)=>a.classList.toggle('on',j==i))};onscroll();
+onkeydown=e=>{const i=secs.findIndex(s=>s.getBoundingClientRect().bottom>innerHeight/2);if(['ArrowRight','PageDown'].includes(e.key))secs[Math.min(i+1,secs.length-1)].scrollIntoView();if(['ArrowLeft','PageUp'].includes(e.key))secs[Math.max(i-1,0)].scrollIntoView()};
+document.querySelectorAll('.gl').forEach(c=>c.onmousemove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*8}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*8}deg) translateY(-4px)`;c.onmouseleave=()=>c.style.transform=''});
+</script></body></html>
